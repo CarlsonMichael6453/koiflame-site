@@ -5,13 +5,13 @@
     "duration_seconds": 88,
     "video": "games/azhurel/trailer.mp4",
     "poster": "games/azhurel/trailer-poster.jpg",
-    "sha256": "91237cec6a66914d3b3a02adb7233ca4abacacb208fa74c963474b5dcd898ea7",
+    "sha256": "b7c2650cfdae2b0723d60f67f064810556a8e72d817edc1fd39953f65df095dc",
     "pages": [
       "index.html",
       "games.html",
       "azhurel.html"
     ],
-    "provenance": "Existing original repository full trailer retained unchanged",
+    "provenance": "Coming soon cut of the full trailer (720x1280), edited from Michael's original at his request and copied here unchanged on December 30, 2026; replaces the earlier Christmas 2026 cut. Trailer poster is a still from this cut",
     "release_note": "Confirm commercial music rights and final media accessibility review before production."
   },
   {
