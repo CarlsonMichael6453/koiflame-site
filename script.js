@@ -108,7 +108,7 @@ const GOATCOUNTER_CODE = "";
 
 
   // "Leave us a note" contact form (FormSubmit; see NOTE_FORM_ACTION)
-  const noteForm = document.getElementById("note-form");
+  const noteForm = document.documentElement.getAttribute("data-kf-services") === "ready" ? document.getElementById("note-form") : null;
   const noteStatus = document.getElementById("note-status");
   const noteSubmit = document.getElementById("note-submit");
   if (noteForm) {
@@ -182,7 +182,7 @@ const GOATCOUNTER_CODE = "";
   }
 
   /* ============================================================
-     Coming soon trailer (Azhurel): click-to-play lightbox.
+     Product trailers: click-to-play lightbox.
      The "Play trailer" link points at the MP4, which is the no-JS path.
      With JS and <dialog> support, the click opens the dialog and starts
      playback on that same click (with sound; the visitor asked for it).
@@ -193,37 +193,35 @@ const GOATCOUNTER_CODE = "";
     var launches = Array.prototype.slice.call(document.querySelectorAll("a.trailer-launch[data-trailer-dialog]"));
     if (!launches.length || typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) return;
 
+    var configured = new Set();
+    var lastOpener = new Map();
     launches.forEach(function (launch) {
       var dialog = document.getElementById(launch.getAttribute("data-trailer-dialog"));
       if (!dialog) return;
       var video = dialog.querySelector("video");
       var closeBtn = dialog.querySelector(".trailer-close");
-
       launch.addEventListener("click", function (e) {
-        // Let modified clicks (new tab, download, etc.) open the video file normally.
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        dialog.showModal();
+        lastOpener.set(dialog, launch);
+        if (!dialog.open) dialog.showModal();
         if (video) {
+          // Keep MP4 out of the initial network request entirely.
+          var source = video.getAttribute("data-trailer-src");
+          if (source && !video.getAttribute("src")) video.setAttribute("src", source);
           var p = video.play();
-          if (p && p.catch) p.catch(function () { /* blocked: the controls are there */ });
+          if (p && p.catch) p.catch(function () {});
         }
         if (closeBtn) closeBtn.focus();
       });
-
+      if (configured.has(dialog)) return;
+      configured.add(dialog);
       if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
-
-      // Backdrop click: the dialog element itself only receives clicks outside its content.
-      dialog.addEventListener("click", function (e) {
-        if (e.target === dialog) dialog.close();
-      });
-
+      dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
       dialog.addEventListener("close", function () {
-        if (video) {
-          video.pause();
-          try { video.currentTime = 0; } catch (err) {}
-        }
-        launch.focus();
+        if (video) { video.pause(); try { video.currentTime = 0; } catch (e) {} }
+        var opener = lastOpener.get(dialog);
+        if (opener) opener.focus();
       });
     });
   })();
@@ -410,6 +408,7 @@ const GOATCOUNTER_CODE = "";
    a form is about to be shown, never on page load.
    ============================================================ */
 (function () {
+  if (document.documentElement.getAttribute("data-kf-services") !== "ready") return;
   var ML_ACCOUNT = "2845921";
   var ML_SRC = "https://assets.mailerlite.com/js/universal.js";
   var LOAD_TIMEOUT_MS = 12000;
