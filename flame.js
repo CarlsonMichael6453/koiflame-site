@@ -126,7 +126,7 @@
     "  if(dR<lim){f+=edgeFire(dR,p.y,t+37.,12.9,.86);em+=embers(dR,p.y,t+37.,12.9);}",
     "  vec3 ec=vec3(1.,.72,.30)*em;",
     "  vec4 o=vec4(f.rgb+ec,min(1.,f.a+em*.9));",
-    "  gl_FragColor=vec4(min(o.rgb,vec3(1.)),o.a);",
+    "  gl_FragColor=vec4(min(o.rgb,vec3(1.)),o.a*0.53);",
     "}"
   ].join("\n");
 
@@ -833,7 +833,7 @@
     gl.uniform2f(bU.size, cssW, cssH);
     gl.uniform1f(bU.scale, scale);
     var phone = Math.min(cssW, cssH) < 720;
-    var reachCss = phone ? 36 : 56;
+    var reachCss = phone ? 11 : 19;
     gl.uniform1f(bU.reach, reachCss);
     gl.uniform1f(bU.px, phone ? 0.66 : 1.0);
     gl.uniform1f(bU.time, t);
