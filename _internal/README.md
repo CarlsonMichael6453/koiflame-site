@@ -203,5 +203,5 @@ See [REVIEW-HANDOFF.md](REVIEW-HANDOFF.md) for the design, proposed pricing scop
 - Run the checks from the repo root: `python _internal/tests/review_check.py` and `node _internal/tests/trailer_focus.test.mjs`.
 - Public pages are indexable. `robots.txt` points to `sitemap.xml`. `404.html` stays `noindex`.
 - GoatCounter is on with site code `koiflame` (`GOATCOUNTER_CODE` in `script.js`).
-- The legal pages are filled in (effective January 1, 2027) and no longer marked as drafts. The contact form and MailerLite signups are still off (`data-kf-services="pending"`).
+- The legal pages are filled in (effective January 1, 2027) and no longer marked as drafts. MailerLite signups are on (`data-kf-services="ready"` on every page). The contact form (FormSubmit) is still off (`data-kf-contact="pending"`); the contact section shows an email link to hello@koiflame.com instead.
 - The legal pages were edited by hand. Re-running the old generator in `/workspace/koiflame-legal-build/` would overwrite them.
