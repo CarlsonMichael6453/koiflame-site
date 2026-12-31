@@ -38,6 +38,7 @@
    ============================================================ */
 
 // NOTE_FORM_ACTION: the "Leave us a note" form on the Contact section.
+// Disabled until <html data-kf-contact="ready">. data-kf-services controls MailerLite signups separately.
 // Uses FormSubmit (https://formsubmit.co) with no account. The AJAX URL is
 // used when JavaScript is available; NOTE_FORM_FALLBACK is the plain POST
 // action on the form itself if JS fails.
@@ -49,11 +50,11 @@ const NOTE_FORM_ACTION = "https://formsubmit.co/ajax/hello@koiflame.com";
 const NOTE_FORM_FALLBACK = "https://formsubmit.co/hello@koiflame.com";
 
 // GOATCOUNTER_CODE: your GoatCounter site code (for example "koiflame").
-// Leave it as an empty string until you create a free account at goatcounter.com.
+// Set to "koiflame" so visits are counted at https://koiflame.goatcounter.com (the account must exist).
 // While empty, no analytics script loads and nothing is sent.
 // After you set it, visit https://YOUR-CODE.goatcounter.com to see private stats.
 // Visitors never see a count on the page.
-const GOATCOUNTER_CODE = "";
+const GOATCOUNTER_CODE = "koiflame";
 
 (function loadGoatCounter() {
   const code = (typeof GOATCOUNTER_CODE === "string") ? GOATCOUNTER_CODE.trim() : "";
@@ -108,7 +109,7 @@ const GOATCOUNTER_CODE = "";
 
 
   // "Leave us a note" contact form (FormSubmit; see NOTE_FORM_ACTION)
-  const noteForm = document.documentElement.getAttribute("data-kf-services") === "ready" ? document.getElementById("note-form") : null;
+  const noteForm = document.documentElement.getAttribute("data-kf-contact") === "ready" ? document.getElementById("note-form") : null;
   const noteStatus = document.getElementById("note-status");
   const noteSubmit = document.getElementById("note-submit");
   if (noteForm) {

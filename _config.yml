@@ -1,0 +1,11 @@
+# GitHub Pages (Jekyll) settings.
+# Keep internal planning files, tests, and the old review sitemap out of the published site.
+# Do NOT add a .nojekyll file: that would turn Jekyll off and publish the excluded files.
+exclude:
+  - _internal
+  - README.md
+  - LEGAL-TODO.md
+  - REVIEW-HANDOFF.md
+  - PRIVACY-ORIGINAL-DRAFT.html.txt
+  - tests
+  - sitemap-review.xml

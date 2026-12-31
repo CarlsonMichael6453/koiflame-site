@@ -196,3 +196,12 @@ Do **not** add a `CNAME` file while it shares that repository.
 
 ## Studio Review candidate (December 30, 2026)
 See [REVIEW-HANDOFF.md](REVIEW-HANDOFF.md) for the design, proposed pricing scope, trailer replacement and pre-publication gates. This branch is intentionally noindexed and form services are pending. The GitHub review source is updated on approval; production domain and existing public preview remain unchanged until publication is approved. Run `python tests/review_check.py` and `node tests/trailer_focus.test.mjs` before review.
+
+## Launch prep (December 30, 2026)
+
+- Internal files (`LEGAL-TODO.md`, `REVIEW-HANDOFF.md`, `PRIVACY-ORIGINAL-DRAFT.html.txt`, this README, `tests/`, `sitemap-review.xml`) now live in `_internal/`. The root `_config.yml` excludes that folder from GitHub Pages. Do not add `.nojekyll`.
+- Run the checks from the repo root: `python _internal/tests/review_check.py` and `node _internal/tests/trailer_focus.test.mjs`.
+- Public pages are indexable. `robots.txt` points to `sitemap.xml`. `404.html` stays `noindex`.
+- GoatCounter is on with site code `koiflame` (`GOATCOUNTER_CODE` in `script.js`).
+- The legal pages are filled in (effective January 1, 2027) and no longer marked as drafts. MailerLite signups are on (`data-kf-services="ready"` on every page). The contact form (FormSubmit) is still off (`data-kf-contact="pending"`); the contact section shows an email link to hello@koiflame.com instead.
+- The legal pages were edited by hand. Re-running the old generator in `/workspace/koiflame-legal-build/` would overwrite them.

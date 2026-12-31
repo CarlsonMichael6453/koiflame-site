@@ -12,7 +12,7 @@ class P(HTMLParser):
   if t=='body':self.body+=1
   if t=='main':self.main+=1
   if t=='h1':self.h1+=1
-  if t=='html':self.services_pending=d.get('data-kf-services')=='pending'
+  if t=='html':self.services_pending=d.get('data-kf-services')=='ready' and d.get('data-kf-contact')=='pending'
   if t=='meta' and d.get('name')=='robots':self.robots='noindex' in d.get('content','')
   if t=='dialog':self.dialogs.append(d.get('id'))
   if 'data-trailer-dialog'in d:self.triggers.append(d['data-trailer-dialog'])
@@ -30,7 +30,12 @@ checks=0
 for f,p in sorted(paths.items()):
  assert not p.dups,(f,p.dups)
  assert p.body==1 and p.main==1 and p.h1==1,(f,p.body,p.main,p.h1)
- assert p.robots and p.services_pending,(f,"review safety")
+ # Launch prep: only 404.html stays noindex; public pages must be indexable.
+ if f.name=='404.html': assert p.robots,(f,'404 should stay noindex')
+ else: assert not p.robots,(f,'public page must not be noindex')
+ assert p.services_pending,(f,'MailerLite should be on and the contact form off')
+ assert '[PLACEHOLDER' not in f.read_text(),(f,'placeholder left')
+ assert 'legal-draft' not in f.read_text(),(f,'draft banner left')
  assert all('alt'in x for x in p.images),f
  assert set(p.triggers)<=set(p.dialogs),(f,p.triggers,p.dialogs)
  assert all(v.get('preload')=='none' and 'autoplay' not in v and 'src' not in v and 'controls' in v and 'playsinline' in v for v in p.videos),f

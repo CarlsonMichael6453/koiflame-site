@@ -2753,13 +2753,15 @@ a.studio-trailer:focus-visible { outline: 3px solid var(--gold-soft); outline-of
 .portfolio-example > div { padding:1.4rem; }
 .portfolio-example .portfolio-brief { background: radial-gradient(ellipse at 95% 0%,rgba(235,132,58,.18),transparent 60%); min-height: 100%; display:grid; gap:.55rem; align-content:center; justify-items:start; }
 .portfolio-example .feature-label { color:var(--gold-soft); }
-.service-pending { display:none; }
+.service-pending, .contact-pending { display:none; }
 html[data-kf-services="pending"] .service-pending { display:block; }
 html[data-kf-services="pending"] a.service-pending { display:inline-flex; }
 html[data-kf-services="pending"] .soon-notify,
 html[data-kf-services="pending"] .soon-notify-panel,
-html[data-kf-services="pending"] #updates-signup,
-html[data-kf-services="pending"] #note-form { display:none !important; }
+html[data-kf-services="pending"] #updates-signup { display:none !important; }
+/* Contact form (FormSubmit) has its own switch, separate from MailerLite signups. */
+html:not([data-kf-contact="ready"]) .contact-pending { display:block; }
+html:not([data-kf-contact="ready"]) #note-form { display:none !important; }
 html[data-easy="1"] .studio-headline, html[data-easy="1"] .studio-lede { color:var(--ink); }
 html[data-easy="1"] .studio-eyebrow, html[data-easy="1"] .studio-footnote { color:var(--ink-soft); }
 html[data-easy="1"] .hero-feature { border:2px solid #15120e; box-shadow:none; }
