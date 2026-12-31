@@ -49,11 +49,11 @@ const NOTE_FORM_ACTION = "https://formsubmit.co/ajax/hello@koiflame.com";
 const NOTE_FORM_FALLBACK = "https://formsubmit.co/hello@koiflame.com";
 
 // GOATCOUNTER_CODE: your GoatCounter site code (for example "koiflame").
-// Leave it as an empty string until you create a free account at goatcounter.com.
+// Set to "koiflame" so visits are counted at https://koiflame.goatcounter.com (the account must exist).
 // While empty, no analytics script loads and nothing is sent.
 // After you set it, visit https://YOUR-CODE.goatcounter.com to see private stats.
 // Visitors never see a count on the page.
-const GOATCOUNTER_CODE = "";
+const GOATCOUNTER_CODE = "koiflame";
 
 (function loadGoatCounter() {
   const code = (typeof GOATCOUNTER_CODE === "string") ? GOATCOUNTER_CODE.trim() : "";
