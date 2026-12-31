@@ -42,7 +42,9 @@ for f,p in sorted(paths.items()):
  for url in p.links:
   u=urlsplit(url)
   if u.scheme or u.netloc:continue
-  target=f if not u.path else Path(unquote(u.path))
+  raw=unquote(u.path)
+  if raw.startswith('/'): raw=raw.lstrip('/') or '.'
+  target=f if not raw else Path(raw)
   assert target.exists(),(f,url)
   if u.fragment and target in paths:assert u.fragment in paths[target].ids,(f,url)
   checks+=1
